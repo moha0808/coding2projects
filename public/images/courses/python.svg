@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Python Programming">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070D19"/>
+      <stop offset="100%" stop-color="#0A3161"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#008CFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#008CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect x="40" y="32" width="195" height="32" rx="16" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)"/>
+  <circle cx="58" cy="48" r="5" fill="#008CFF"/>
+  <text x="72" y="53" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" letter-spacing="1">PYTHON</text>
+  
+    <rect x="40" y="90" width="440" height="310" rx="18" fill="#0B1324" stroke="rgba(255,255,255,0.14)"/>
+    <circle cx="68" cy="116" r="6" fill="#F87171"/><circle cx="88" cy="116" r="6" fill="#FBBF24"/><circle cx="108" cy="116" r="6" fill="#34D399"/>
+    <text x="135" y="121" fill="#94A3B8" font-family="Consolas,monospace" font-size="13">automation_pipeline.py</text>
+    <line x1="40" y1="140" x2="480" y2="140" stroke="rgba(255,255,255,0.08)"/>
+    <text x="64" y="178" fill="#38BDF8" font-family="Consolas,monospace" font-size="16">def <tspan fill="#FACC15">build_solution</tspan>(data):</text>
+    <text x="86" y="210" fill="#E2E8F0" font-family="Consolas,monospace" font-size="15">cleaned = [x.strip() <tspan fill="#38BDF8">for</tspan> x <tspan fill="#38BDF8">in</tspan> data]</text>
+    <text x="86" y="242" fill="#E2E8F0" font-family="Consolas,monospace" font-size="15">api_res = requests.get(endpoint)</text>
+    <text x="86" y="274" fill="#34D399" font-family="Consolas,monospace" font-size="15">return {"status": "ready", "items": len(cleaned)}</text>
+    <rect x="64" y="308" width="392" height="64" rx="12" fill="rgba(0,140,255,0.14)" stroke="rgba(0,140,255,0.35)"/>
+    <text x="84" y="336" fill="#38BDF8" font-family="Inter,sans-serif" font-size="12" font-weight="700">OUTPUT</text>
+    <text x="84" y="357" fill="#FFFFFF" font-family="Consolas,monospace" font-size="14">4 Mini Projects • OOP • REST APIs</text>
+    <g transform="translate(530,115)">
+      <rect x="0" y="0" width="225" height="260" rx="22" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+      <path d="M112 46 C76 46 78 68 78 82 L114 82 L114 92 L62 92 C44 92 38 110 38 130 C38 152 46 168 66 168 L82 168 L82 146 C82 132 94 120 108 120 L146 120 C160 120 168 110 168 96 L168 68 C168 52 148 46 112 46 Z" fill="#008CFF"/>
+      <circle cx="95" cy="64" r="6" fill="#FFFFFF"/>
+      <path d="M112 214 C148 214 146 192 146 178 L110 178 L110 168 L162 168 C180 168 186 150 186 130 C186 108 178 92 158 92 L142 92 L142 114 C142 128 130 140 116 140 L78 140 C64 140 56 150 56 164 L56 192 C56 208 76 214 112 214 Z" fill="#FACC15"/>
+      <circle cx="130" cy="196" r="6" fill="#070D19"/>
+    </g>
+  
+</svg>

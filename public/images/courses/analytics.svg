@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Data Analytics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070D19"/>
+      <stop offset="100%" stop-color="#0A355E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#008CFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#008CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect x="40" y="32" width="195" height="32" rx="16" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)"/>
+  <circle cx="58" cy="48" r="5" fill="#008CFF"/>
+  <text x="72" y="53" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" letter-spacing="1">DATA ANALYTICS</text>
+  
+    <rect x="44" y="92" width="712" height="305" rx="22" fill="#0B1324" stroke="rgba(255,255,255,0.14)"/>
+    <rect x="72" y="118" width="200" height="80" rx="14" fill="rgba(0,140,255,0.16)" stroke="#008CFF"/>
+    <text x="92" y="148" fill="#38BDF8" font-family="Inter,sans-serif" font-size="12" font-weight="700">SQL + PANDAS</text>
+    <text x="92" y="178" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="22" font-weight="800">94.2% Insights</text>
+    <rect x="296" y="118" width="200" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="316" y="148" fill="#34D399" font-family="Inter,sans-serif" font-size="12" font-weight="700">DATASETS</text>
+    <text x="316" y="178" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="22" font-weight="800">Real Business EDA</text>
+    <rect x="520" y="118" width="206" height="80" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="540" y="148" fill="#FBBF24" font-family="Inter,sans-serif" font-size="12" font-weight="700">TOOLKIT</text>
+    <text x="540" y="178" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="22" font-weight="800">Excel • BI • Python</text>
+    <rect x="72" y="218" width="654" height="154" rx="14" fill="rgba(255,255,255,0.03)"/>
+    <rect x="108" y="294" width="38" height="60" rx="6" fill="#072756"/>
+    <rect x="166" y="268" width="38" height="86" rx="6" fill="#008CFF"/>
+    <rect x="224" y="280" width="38" height="74" rx="6" fill="#38BDF8"/>
+    <rect x="282" y="244" width="38" height="110" rx="6" fill="#008CFF"/>
+    <rect x="340" y="256" width="38" height="98" rx="6" fill="#34D399"/>
+    <polyline points="420,330 480,295 540,308 605,252 685,232" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="685" cy="232" r="7" fill="#34D399"/>
+  
+</svg>

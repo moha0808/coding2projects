@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Web Development">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070D19"/>
+      <stop offset="100%" stop-color="#083569"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#008CFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#008CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect x="40" y="32" width="195" height="32" rx="16" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)"/>
+  <circle cx="58" cy="48" r="5" fill="#008CFF"/>
+  <text x="72" y="53" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" letter-spacing="1">WEB DEVELOPMENT</text>
+  
+    <rect x="48" y="96" width="520" height="300" rx="20" fill="#0B1324" stroke="rgba(255,255,255,0.16)"/>
+    <circle cx="76" cy="122" r="6" fill="#F87171"/><circle cx="96" cy="122" r="6" fill="#FBBF24"/><circle cx="116" cy="122" r="6" fill="#34D399"/>
+    <rect x="148" y="112" width="260" height="20" rx="10" fill="rgba(255,255,255,0.08)"/>
+    <rect x="76" y="156" width="464" height="100" rx="14" fill="#008CFF"/>
+    <text x="102" y="200" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="22" font-weight="800">HTML5 • CSS3 • Tailwind • JS</text>
+    <text x="102" y="228" fill="#E0F2FE" font-family="Inter,sans-serif" font-size="14">Responsive Multi-Device Websites</text>
+    <rect x="76" y="274" width="144" height="92" rx="12" fill="rgba(255,255,255,0.06)"/>
+    <rect x="236" y="274" width="144" height="92" rx="12" fill="rgba(255,255,255,0.06)"/>
+    <rect x="396" y="274" width="144" height="92" rx="12" fill="rgba(255,255,255,0.06)"/>
+    <rect x="598" y="128" width="154" height="268" rx="24" fill="#070D19" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="616" y="160" width="118" height="72" rx="12" fill="#008CFF"/>
+    <rect x="616" y="246" width="118" height="44" rx="10" fill="rgba(255,255,255,0.1)"/>
+    <rect x="616" y="302" width="118" height="44" rx="10" fill="rgba(255,255,255,0.1)"/>
+  
+</svg>

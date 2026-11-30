@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #008CFF;
+  --brand-navy: #072756;
+  --brand-ink: #070D19;
+  --brand-surface: #F7F9FC;
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #475569;
+    background-color: #FFFFFF;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: #070D19;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Aeline Editorial Backgrounds */
+.aeline-hero-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(0, 140, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 30%, rgba(7, 39, 86, 0.06), transparent 65%),
+    #FFFFFF;
+}
+
+.aeline-dark-surface {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(0, 140, 255, 0.18), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 10% 100%, rgba(0, 140, 255, 0.1), transparent 60%),
+    #070D19;
+}
+
+.aeline-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(7, 39, 86, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 39, 86, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.aeline-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Marquee animation for Aeline Trusted/Tech ticker */
+@keyframes aelineMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-aeline-marquee {
+  display: flex;
+  width: max-content;
+  animation: aelineMarquee 28s linear infinite;
+}
+
+.animate-aeline-marquee:hover {
+  animation-play-state: paused;
+}
+
+@layer components {
+  /* Aeline Pill & Modern Buttons */
+  .btn-aeline-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#072756] hover:bg-[#008CFF] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-sm hover:shadow-md;
+  }
+
+  .btn-aeline-accent {
+    @apply inline-flex items-center justify-center gap-2 bg-[#008CFF] hover:bg-[#006FD6] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-sm hover:shadow-md;
+  }
+
+  .btn-aeline-outline {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F7F9FC] text-[#070D19] border border-slate-200 hover:border-[#008CFF]/40 font-semibold px-6 py-3 rounded-full transition-all duration-300;
+  }
+
+  .btn-aeline-dark-outline {
+    @apply inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#070D19] border border-white/20 font-semibold px-6 py-3 rounded-full transition-all duration-300;
+  }
+
+  /* Aeline Card Surface */
+  .aeline-card {
+    @apply bg-white border border-slate-200/80 rounded-2xl transition-all duration-300 hover:border-[#008CFF]/35;
+    box-shadow: 0 10px 35px -10px rgba(7, 39, 86, 0.08);
+  }
+
+  .aeline-card:hover {
+    box-shadow: 0 24px 60px -15px rgba(7, 39, 86, 0.14);
+  }
+
+  .aeline-input {
+    @apply w-full h-12 px-4 bg-[#F7F9FC] border border-slate-200 text-[#070D19] text-base sm:text-sm rounded-xl focus:outline-none focus:bg-white focus:border-[#008CFF] focus:ring-4 focus:ring-[#008CFF]/10 transition-all;
+  }
+}
