@@ -1,21 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 
-export function BrandLogo({ onDark = false, size = 'md' }) {
+export function BrandLogo({ size = 'md' }) {
   return (
     <Link to="/" className="inline-flex items-center gap-3 group shrink-0">
-      <div
-        className={`rounded-xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.03] ${
-          onDark ? 'bg-white px-2.5 py-1.5 shadow-sm' : 'bg-white px-1 py-0.5'
-        }`}
-      >
+      <div className="rounded-xl overflow-hidden bg-white px-2 py-1 shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
         <img
           src="/logo.jpg"
           alt="Coding2Projects — Technology Made Simple"
           className={`${
-            size === 'lg' ? 'h-11 sm:h-14 w-auto' : 'h-8 sm:h-10 md:h-11 w-auto'
+            size === 'lg' ? 'h-11 sm:h-12 w-auto' : 'h-8 sm:h-9 w-auto'
           } object-contain`}
         />
       </div>
@@ -26,40 +21,31 @@ export function BrandLogo({ onDark = false, size = 'md' }) {
 export function SectionTitle({
   eyebrow,
   title,
+  heavyTitle = '',
   subtitle,
   centered = false,
-  lightText = false,
   className = '',
 }) {
   return (
-    <div className={`${centered ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-8 sm:mb-10 ${className}`}>
+    <div className={`${centered ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} mb-10 sm:mb-12 ${className}`}>
       {eyebrow && (
-        <span
-          className={`inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-full mb-3.5 sm:mb-4 ${
-            lightText
-              ? 'bg-white/10 text-[#38BDF8] border border-white/15'
-              : 'bg-[#EFF6FF] text-[#008CFF] border border-[#008CFF]/20'
-          }`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
+        <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF5A1F] mb-3.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
           {eyebrow}
         </span>
       )}
-      <h2
-        className={`font-heading font-bold tracking-tight leading-[1.15] text-2xl sm:text-4xl lg:text-[42px] ${
-          lightText ? 'text-white' : 'text-[#070D19]'
-        }`}
-      >
-        {title}
+      <h2 className="font-heading tracking-tight leading-[1.12] text-3xl sm:text-4xl lg:text-[44px] text-white">
+        {heavyTitle ? (
+          <>
+            <span className="font-light text-zinc-200 block sm:inline">{title} </span>
+            <span className="font-extrabold text-white">{heavyTitle}</span>
+          </>
+        ) : (
+          <span className="font-bold text-white">{title}</span>
+        )}
       </h2>
       {subtitle && (
-        <p
-          className={`mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-lg leading-relaxed ${
-            lightText ? 'text-slate-300' : 'text-slate-600'
-          }`}
-        >
-          {subtitle}
-        </p>
+        <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">{subtitle}</p>
       )}
     </div>
   );
@@ -67,25 +53,25 @@ export function SectionTitle({
 
 export function PageHeader({ title, breadcrumb, subtitle }) {
   return (
-    <section className="aeline-hero-bg aeline-grid-subtle pt-28 pb-12 sm:pt-36 sm:pb-16 md:pt-40 md:pb-20 border-b border-slate-200/70">
+    <section className="studio-hero-canvas studio-grid-lines pt-28 pb-14 sm:pt-36 sm:pb-20 border-b border-white/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-10 text-center max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-widest bg-white border border-slate-200 text-slate-600 px-3.5 sm:px-4 py-1.5 rounded-full mb-5 shadow-sm">
-            <Link to="/" className="hover:text-[#008CFF] transition-colors">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] bg-white/[0.05] border border-white/10 text-zinc-400 px-4 py-1.5 rounded-full mb-5">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <span className="text-slate-300">/</span>
-            <span className="text-[#008CFF]">{breadcrumb || title}</span>
+            <span className="text-zinc-600">/</span>
+            <span className="text-[#FF5A1F]">{breadcrumb || title}</span>
           </div>
-          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#070D19] tracking-tight leading-[1.12] mb-4 sm:mb-5">
+          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-[1.1] mb-4">
             {title}
           </h1>
           {subtitle && (
-            <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="text-zinc-400 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto">
               {subtitle}
             </p>
           )}

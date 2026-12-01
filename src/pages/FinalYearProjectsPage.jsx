@@ -96,69 +96,70 @@ export default function FinalYearProjectsPage() {
   };
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Final Year Project Development"
         breadcrumb="Final Year Projects"
         subtitle="Guided academic project development and mentoring—helping you understand, customize, and present your own work with confidence."
       />
 
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#060608] border-b border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
               <SectionTitle
                 eyebrow="Guided Academic Mentoring"
-                title="Build Your Final Year Project With Confidence."
+                title="Build Your Final Year Project"
+                heavyTitle="With Confidence."
                 subtitle="Affordable, industry-oriented final-year project assistance for BE/B.Tech, ME/M.Tech, MCA, BCA, and B.Sc students."
                 className="mb-6"
               />
 
-              <div className="bg-[#EFF6FF] border border-[#008CFF]/20 p-6 rounded-2xl mb-8">
-                <div className="flex items-center gap-2 font-heading font-bold text-[#070D19] mb-1.5">
-                  <ShieldCheck className="w-5 h-5 text-[#008CFF]" />
+              <div className="bg-[#0D0D12] border border-[#FF5A1F]/35 p-6 rounded-2xl mb-8">
+                <div className="flex items-center gap-2 font-heading font-bold text-white mb-1.5">
+                  <ShieldCheck className="w-5 h-5 text-[#FF5A1F]" />
                   Our Guided Mentoring Philosophy
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  We position every capstone as <strong>guided academic mentoring</strong>. Our
+                <p className="text-sm text-zinc-400 leading-relaxed">
+                  We position every capstone as <strong className="text-white">guided academic mentoring</strong>. Our
                   engineers walk you through architecture, line-by-line logic, testing, and viva
-                  Q&amp;A so you can <strong>customize and confidently present your own work</strong>.
+                  Q&amp;A so you can <strong className="text-white">customize and confidently present your own work</strong>.
                 </p>
               </div>
 
-              <h4 className="font-heading font-bold text-lg text-[#070D19] mb-4">
+              <h4 className="font-heading font-bold text-lg text-white mb-4">
                 10-Step End-to-End Mentoring Support
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {MENTORING_SERVICES.map((svc) => (
                   <div
                     key={svc}
-                    className="flex items-center gap-2.5 text-sm font-medium text-[#070D19] bg-[#F7F9FC] border border-slate-200/80 px-4 py-3 rounded-xl"
+                    className="flex items-center gap-2.5 text-sm font-medium text-white bg-[#0D0D12] border border-white/10 px-4 py-3 rounded-xl"
                   >
-                    <Check className="w-4 h-4 text-[#008CFF] shrink-0" strokeWidth={2.5} />
+                    <Check className="w-4 h-4 text-[#FF5A1F] shrink-0" strokeWidth={2.5} />
                     <span className="capitalize">{svc}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 aeline-dark-surface text-white p-7 sm:p-8 rounded-3xl border border-slate-800 shadow-aeline-lg">
+            <div className="lg:col-span-5 bg-[#0D0D12] border border-white/15 text-white p-7 sm:p-8 rounded-3xl">
               <div className="flex items-center gap-2.5 mb-2">
-                <GraduationCap className="w-6 h-6 text-[#008CFF]" />
+                <GraduationCap className="w-6 h-6 text-[#FF5A1F]" />
                 <h3 className="font-heading font-bold text-xl text-white">
                   Discuss Your Final Year Project
                 </h3>
               </div>
-              <p className="text-slate-300 text-sm mb-6">
+              <p className="text-zinc-400 text-sm mb-6">
                 Submit your domain or rough idea to schedule a free mentoring &amp; architecture call.
               </p>
 
               {receipt ? (
-                <div className="bg-white text-[#070D19] p-6 rounded-2xl text-center space-y-4">
-                  <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-                  <h4 className="font-heading font-bold text-lg">Project Enquiry Received!</h4>
-                  <p className="text-sm text-slate-600">{receipt.message}</p>
-                  <div className="bg-[#EFF6FF] py-2 px-4 rounded-full font-mono text-sm font-bold inline-block">
+                <div className="py-6 text-center space-y-4">
+                  <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
+                  <h4 className="font-heading font-bold text-lg text-white">Project Enquiry Received!</h4>
+                  <p className="text-sm text-zinc-400">{receipt.message}</p>
+                  <div className="bg-white/[0.06] border border-white/15 py-2 px-4 rounded-full font-mono text-sm font-bold text-[#FF5A1F] inline-block">
                     Ref: {receipt.referenceId}
                   </div>
                   <div className="flex flex-col gap-2">
@@ -173,7 +174,7 @@ export default function FinalYearProjectsPage() {
                     <button
                       type="button"
                       onClick={() => setReceipt(null)}
-                      className="btn-aeline-outline text-sm py-2.5"
+                      className="btn-studio-outline text-sm py-2.5"
                     >
                       Submit Another Enquiry
                     </button>
@@ -182,7 +183,7 @@ export default function FinalYearProjectsPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5">
                   {error && (
-                    <div className="bg-rose-500/20 border border-rose-400 text-white text-xs p-3 rounded-xl flex items-center gap-2">
+                    <div className="bg-rose-500/15 border border-rose-500/30 text-rose-200 text-xs p-3 rounded-xl flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{error}</span>
                     </div>
@@ -194,7 +195,7 @@ export default function FinalYearProjectsPage() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Student Name *"
-                    className="w-full h-11 px-4 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                    className="studio-input h-11"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -203,7 +204,7 @@ export default function FinalYearProjectsPage() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="Email Address *"
-                      className="w-full h-11 px-4 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                      className="studio-input h-11"
                     />
                     <input
                       type="tel"
@@ -211,7 +212,7 @@ export default function FinalYearProjectsPage() {
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="Phone / WhatsApp *"
-                      className="w-full h-11 px-4 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                      className="studio-input h-11"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -220,12 +221,12 @@ export default function FinalYearProjectsPage() {
                       value={form.college_or_company}
                       onChange={(e) => setForm({ ...form, college_or_company: e.target.value })}
                       placeholder="College Name"
-                      className="w-full h-11 px-4 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                      className="studio-input h-11"
                     />
                     <select
                       value={form.degree}
                       onChange={(e) => setForm({ ...form, degree: e.target.value })}
-                      className="w-full h-11 px-3 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                      className="studio-input h-11"
                     >
                       <option>B.Tech / BE</option>
                       <option>M.Tech / ME</option>
@@ -237,7 +238,7 @@ export default function FinalYearProjectsPage() {
                   <select
                     value={form.domain}
                     onChange={(e) => setForm({ ...form, domain: e.target.value })}
-                    className="w-full h-11 px-3 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                    className="studio-input h-11"
                   >
                     {PROJECT_DOMAINS.map((d) => (
                       <option key={d} value={d}>
@@ -251,12 +252,12 @@ export default function FinalYearProjectsPage() {
                     value={form.idea}
                     onChange={(e) => setForm({ ...form, idea: e.target.value })}
                     placeholder="Describe your topic, team size, or deadline *"
-                    className="w-full p-3.5 bg-white text-[#070D19] text-sm rounded-xl focus:outline-none"
+                    className="w-full p-3.5 bg-[#121219] border border-white/15 text-white placeholder:text-zinc-500 text-base sm:text-sm rounded-xl focus:outline-none focus:bg-[#171721] focus:border-[#FF5A1F]"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-aeline-accent w-full py-3 disabled:opacity-70"
+                    className="btn-studio-orange w-full py-3 disabled:opacity-70"
                   >
                     {submitting ? 'Submitting...' : 'Discuss Your Project'}
                   </button>
@@ -267,24 +268,25 @@ export default function FinalYearProjectsPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#F7F9FC] border-t border-slate-200/70">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#0A0A0F]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <SectionTitle
             centered
             eyebrow="Supported Domains"
-            title="11 High-Impact Academic Project Domains"
+            title="11 High-Impact"
+            heavyTitle="Project Domains"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PROJECT_DOMAINS.map((domain, idx) => (
-              <div key={domain} className="aeline-card p-6 flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center shrink-0">
+              <div key={domain} className="studio-card p-6 flex items-start gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center shrink-0">
                   {idx % 2 === 0 ? <Cpu className="w-5 h-5" /> : <BookOpenCheck className="w-5 h-5" />}
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold text-base text-[#070D19] mb-1">
+                  <h4 className="font-heading font-bold text-base text-white mb-1">
                     {domain}
                   </h4>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-zinc-400">
                     Architecture, codebase walkthrough, research documentation &amp; viva prep included.
                   </p>
                 </div>

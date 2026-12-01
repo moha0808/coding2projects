@@ -86,25 +86,25 @@ export default function StudentRegistrationPage() {
   };
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Student Registration"
         breadcrumb="Student Registration"
         subtitle="Enroll in an upcoming Online Training Cohort, Technical Webinar, or Hands-On Workshop."
       />
 
-      <section className="py-20 bg-[#F7F9FC]">
-        <div className="container mx-auto px-4 lg:px-10 max-w-4xl">
-          <div className="bg-white rounded-3xl shadow-aeline-lg border border-slate-200/80 overflow-hidden">
-            <div className="aeline-dark-surface text-white p-7 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#008CFF] text-white flex items-center justify-center shrink-0">
+      <section className="py-20 bg-[#0A0A0F]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10 max-w-4xl">
+          <div className="bg-[#0D0D12] rounded-3xl border border-white/15 overflow-hidden">
+            <div className="bg-[#09090D] border-b border-white/10 text-white p-7 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#FF5A1F] text-white flex items-center justify-center shrink-0">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
                 <h2 className="font-heading font-bold text-2xl text-white">
                   Registration &amp; Seat Reservation
                 </h2>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-zinc-400">
                   Receive an instant confirmation Reference ID and schedule details.
                 </p>
               </div>
@@ -113,12 +113,12 @@ export default function StudentRegistrationPage() {
             <div className="p-7 sm:p-10">
               {receipt ? (
                 <div className="text-center py-6 space-y-4">
-                  <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto" />
-                  <h3 className="font-heading font-bold text-2xl text-[#070D19]">
+                  <CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto" />
+                  <h3 className="font-heading font-bold text-2xl text-white">
                     You Are Registered!
                   </h3>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto">{receipt.message}</p>
-                  <div className="bg-[#EFF6FF] inline-block px-5 py-2 rounded-full font-mono text-sm font-bold text-[#072756]">
+                  <p className="text-sm text-zinc-400 max-w-md mx-auto">{receipt.message}</p>
+                  <div className="bg-white/[0.06] border border-white/15 inline-block px-5 py-2 rounded-full font-mono text-sm font-bold text-[#FF5A1F]">
                     Reference ID: {receipt.referenceId}
                   </div>
                   <div className="flex flex-wrap justify-center gap-3 pt-3">
@@ -133,7 +133,7 @@ export default function StudentRegistrationPage() {
                     <button
                       type="button"
                       onClick={() => setReceipt(null)}
-                      className="btn-aeline-outline text-sm"
+                      className="btn-studio-outline text-sm"
                     >
                       Register Another Student
                     </button>
@@ -142,7 +142,7 @@ export default function StudentRegistrationPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#070D19] mb-2">
+                    <label className="block text-xs font-semibold text-zinc-300 mb-2">
                       Select Program Category *
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -157,8 +157,8 @@ export default function StudentRegistrationPage() {
                           onClick={() => handleTypeSwitch(tab.id)}
                           className={`py-3 px-4 text-xs sm:text-sm font-semibold rounded-full border transition-colors ${
                             programType === tab.id
-                              ? 'bg-[#072756] text-white border-[#072756]'
-                              : 'bg-[#F7F9FC] text-[#070D19] border-slate-200 hover:border-[#008CFF]'
+                              ? 'bg-[#FF5A1F] text-white border-[#FF5A1F]'
+                              : 'bg-white/[0.04] text-zinc-300 border-white/15 hover:border-[#FF5A1F]'
                           }`}
                         >
                           {tab.label}
@@ -168,21 +168,21 @@ export default function StudentRegistrationPage() {
                   </div>
 
                   {error && (
-                    <div className="flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200 p-3.5 text-sm rounded-xl">
+                    <div className="flex items-center gap-2 bg-rose-500/15 text-rose-200 border border-rose-500/30 p-3.5 text-sm rounded-xl">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{error}</span>
                     </div>
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                    <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                       Choose Specific {programType} *
                     </label>
                     <select
                       required
                       value={form.selectedItem}
                       onChange={(e) => setForm({ ...form, selectedItem: e.target.value })}
-                      className="aeline-input"
+                      className="studio-input"
                     >
                       {currentOptions.map((opt) => (
                         <option key={opt.id} value={opt.label}>
@@ -194,7 +194,7 @@ export default function StudentRegistrationPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                      <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                         Full Name *
                       </label>
                       <input
@@ -203,11 +203,11 @@ export default function StudentRegistrationPage() {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="Student full name"
-                        className="aeline-input"
+                        className="studio-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                      <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -216,14 +216,14 @@ export default function StudentRegistrationPage() {
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="you@example.com"
-                        className="aeline-input"
+                        className="studio-input"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                      <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -232,17 +232,17 @@ export default function StudentRegistrationPage() {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+91 73977 30585"
-                        className="aeline-input"
+                        className="studio-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                      <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                         Current Qualification / Role
                       </label>
                       <select
                         value={form.degree}
                         onChange={(e) => setForm({ ...form, degree: e.target.value })}
-                        className="aeline-input"
+                        className="studio-input"
                       >
                         <option>BE / B.Tech</option>
                         <option>ME / M.Tech</option>
@@ -255,7 +255,7 @@ export default function StudentRegistrationPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                      <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                         College / Institution Name
                       </label>
                       <input
@@ -263,17 +263,17 @@ export default function StudentRegistrationPage() {
                         value={form.college_or_company}
                         onChange={(e) => setForm({ ...form, college_or_company: e.target.value })}
                         placeholder="College or university name"
-                        className="aeline-input"
+                        className="studio-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                      <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                         Preferred Schedule
                       </label>
                       <select
                         value={form.batchPreference}
                         onChange={(e) => setForm({ ...form, batchPreference: e.target.value })}
-                        className="aeline-input"
+                        className="studio-input"
                       >
                         <option>Evening / Weekend Live Batch</option>
                         <option>Weekday Morning Batch</option>
@@ -283,7 +283,7 @@ export default function StudentRegistrationPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#070D19] mb-1.5">
+                    <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                       Learning Goals or Questions
                     </label>
                     <textarea
@@ -291,14 +291,14 @@ export default function StudentRegistrationPage() {
                       value={form.notes}
                       onChange={(e) => setForm({ ...form, notes: e.target.value })}
                       placeholder="Optional: Tell us your prior coding experience or career goals..."
-                      className="w-full p-4 bg-[#F7F9FC] border border-slate-200 text-[#070D19] text-sm rounded-xl focus:outline-none focus:bg-white focus:border-[#008CFF]"
+                      className="w-full p-4 bg-[#121219] border border-white/15 text-white placeholder:text-zinc-500 text-base sm:text-sm rounded-xl focus:outline-none focus:border-[#FF5A1F]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-aeline-primary w-full py-3.5 text-sm disabled:opacity-70"
+                    className="btn-studio-orange w-full py-3.5 text-sm disabled:opacity-70"
                   >
                     {submitting ? 'Submitting Registration...' : 'Complete Registration'}
                   </button>

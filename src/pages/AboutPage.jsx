@@ -26,24 +26,25 @@ export default function AboutPage() {
   const { stats } = useSite();
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="About Coding2Projects"
         breadcrumb="About Us"
         subtitle="Technology Made Simple — Practical IT Training, Guided Academic Mentoring & Affordable Software Development."
       />
 
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#060608] border-b border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-center">
               <SectionTitle
                 eyebrow="Who We Are"
-                title="Transforming Ideas Into Real-World Technology"
-                subtitle="Coding2Projects is an EdTech, IT Training, and Software Solutions company dedicated to making modern technology simple, practical, and accessible."
+                title="Transforming Ideas Into"
+                heavyTitle="Real-World Technology"
+                subtitle="Coding2Projects is an EdTech, IT Training, and Software Solutions studio dedicated to making modern technology simple, practical, and accessible."
                 className="mb-6"
               />
-              <p className="text-slate-600 leading-relaxed mb-7">
+              <p className="text-zinc-400 leading-relaxed mb-7">
                 We combine live technical mentorship with real engineering delivery—helping
                 learners master in-demand skills, assisting final-year students in building and
                 understanding their own capstone projects, and delivering websites and mobile apps
@@ -51,18 +52,18 @@ export default function AboutPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <div className="bg-[#F7F9FC] border border-slate-200/80 p-5 rounded-2xl">
-                  <Target className="w-6 h-6 text-[#008CFF] mb-2.5" />
-                  <h4 className="font-heading font-bold text-lg text-[#070D19] mb-1">Our Mission</h4>
-                  <p className="text-sm text-slate-600">
+                <div className="studio-card p-5">
+                  <Target className="w-6 h-6 text-[#FF5A1F] mb-2.5" />
+                  <h4 className="font-heading font-bold text-lg text-white mb-1">Our Mission</h4>
+                  <p className="text-sm text-zinc-400">
                     Make industry-grade technical education and software engineering accessible and
                     understandable for every student and founder.
                   </p>
                 </div>
-                <div className="bg-[#F7F9FC] border border-slate-200/80 p-5 rounded-2xl">
-                  <Lightbulb className="w-6 h-6 text-[#008CFF] mb-2.5" />
-                  <h4 className="font-heading font-bold text-lg text-[#070D19] mb-1">Our Approach</h4>
-                  <p className="text-sm text-slate-600">
+                <div className="studio-card p-5">
+                  <Lightbulb className="w-6 h-6 text-[#8B5CF6] mb-2.5" />
+                  <h4 className="font-heading font-bold text-lg text-white mb-1">Our Approach</h4>
+                  <p className="text-sm text-zinc-400">
                     Learn by building real software—supported by structured architecture, code
                     walkthroughs, and personalized mentorship.
                   </p>
@@ -70,10 +71,10 @@ export default function AboutPage() {
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <Link to="/courses" className="btn-aeline-primary text-sm">
+                <Link to="/courses" className="btn-studio-orange text-sm">
                   Explore Courses <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link to="/quote" className="btn-aeline-outline text-sm">
+                <Link to="/quote" className="btn-studio-outline text-sm">
                   Work With Us
                 </Link>
               </div>
@@ -86,8 +87,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-[#070D19] text-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-16 bg-[#0A0A0F] border-b border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 text-center">
             {[
               { label: 'Students Trained', val: stats.students_trained },
@@ -95,66 +96,67 @@ export default function AboutPage() {
               { label: 'Projects Delivered', val: stats.projects_delivered },
               { label: 'Technology Courses', val: stats.technology_courses },
             ].map((s) => (
-              <div key={s.label} className="p-6 bg-white/[0.04] rounded-2xl border border-white/10">
-                <div className="font-heading font-extrabold text-3xl md:text-4xl text-[#008CFF] mb-1">
+              <div key={s.label} className="studio-card p-6">
+                <div className="font-heading font-extrabold text-3xl md:text-4xl text-[#FF5A1F] mb-1">
                   <AnimatedCounter target={s.val} />
                 </div>
-                <p className="text-sm text-slate-300 font-medium">{s.label}</p>
+                <p className="text-sm text-zinc-400 font-medium">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-[#F7F9FC]">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#060608]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <SectionTitle
             centered
             eyebrow="Who We Serve"
-            title="Tailored Programs for Learners, Colleges & Businesses"
+            title="Tailored Programs for"
+            heavyTitle="Learners, Colleges & Businesses"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="aeline-card p-8">
+            <div className="studio-card p-8">
               <div className="flex items-center gap-3.5 mb-5">
-                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center">
                   <GraduationCap className="w-5 h-5" />
                 </div>
-                <h3 className="font-heading font-bold text-xl text-[#070D19]">
+                <h3 className="font-heading font-bold text-xl text-white">
                   Students, Graduates &amp; Job Seekers
                 </h3>
               </div>
               <ul className="space-y-3">
                 {TARGET_AUDIENCE.slice(0, 5).map((aud) => (
-                  <li key={aud} className="flex items-center gap-2.5 text-[#070D19] font-medium text-sm">
-                    <Check className="w-4 h-4 text-[#008CFF]" strokeWidth={2.5} />
+                  <li key={aud} className="flex items-center gap-2.5 text-zinc-200 font-medium text-sm">
+                    <Check className="w-4 h-4 text-[#FF5A1F]" strokeWidth={2.5} />
                     <span>{aud}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="aeline-card p-8">
+            <div className="studio-card p-8">
               <div className="flex items-center gap-3.5 mb-5">
-                <div className="w-11 h-11 rounded-xl bg-[#072756] text-white flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center">
                   <Briefcase className="w-5 h-5" />
                 </div>
-                <h3 className="font-heading font-bold text-xl text-[#070D19]">
+                <h3 className="font-heading font-bold text-xl text-white">
                   Startups, Businesses &amp; Institutions
                 </h3>
               </div>
               <ul className="space-y-3 mb-6">
                 {TARGET_AUDIENCE.slice(5).map((aud) => (
-                  <li key={aud} className="flex items-center gap-2.5 text-[#070D19] font-medium text-sm">
-                    <Check className="w-4 h-4 text-[#008CFF]" strokeWidth={2.5} />
+                  <li key={aud} className="flex items-center gap-2.5 text-zinc-200 font-medium text-sm">
+                    <Check className="w-4 h-4 text-[#FF5A1F]" strokeWidth={2.5} />
                     <span>{aud}</span>
                   </li>
                 ))}
-                <li className="flex items-center gap-2.5 text-[#070D19] font-medium text-sm">
-                  <Check className="w-4 h-4 text-[#008CFF]" strokeWidth={2.5} />
+                <li className="flex items-center gap-2.5 text-zinc-200 font-medium text-sm">
+                  <Check className="w-4 h-4 text-[#FF5A1F]" strokeWidth={2.5} />
                   <span>Engineering &amp; Degree Colleges (Workshops &amp; FDP)</span>
                 </li>
               </ul>
-              <Link to="/contact" className="btn-aeline-primary text-xs py-2.5 px-5">
+              <Link to="/contact" className="btn-studio-orange text-xs py-2.5 px-5">
                 <Users className="w-4 h-4" /> Partner With Us
               </Link>
             </div>

@@ -11,17 +11,14 @@ import {
   FolderKanban,
 } from 'lucide-react';
 import { BrandLogo } from './StartupUI';
+import { STUDIO_CONFIG } from '../config/studioConfig';
 import { apiGet } from '../utils/api';
 
-const SERVICE_LINKS = [
-  { label: 'Online Training', to: '/online-training', desc: '13 live industry-ready courses' },
-  { label: 'All Courses', to: '/courses', desc: 'Browse & filter full catalog' },
-  { label: 'Webinars', to: '/webinars', desc: 'Expert sessions & certificates' },
-  { label: 'Technical Workshops', to: '/workshops', desc: '1, 2 & 5-day college programs' },
-  { label: 'Final Year Projects', to: '/final-year-projects', desc: 'Guided academic mentoring' },
-  { label: 'Website Development', to: '/website-development', desc: 'Business, e-commerce & portals' },
-  { label: 'Mobile App Development', to: '/mobile-app-development', desc: 'Flutter, Android & iOS apps' },
-];
+const SERVICE_LINKS = STUDIO_CONFIG.sixServices.map((s) => ({
+  label: s.title,
+  to: s.to,
+  desc: s.summary,
+}));
 
 export default function Navbar() {
   const location = useLocation();
@@ -35,10 +32,9 @@ export default function Navbar() {
   const [searching, setSearching] = useState(false);
 
   const isAdminRoute = location.pathname.startsWith('/admin');
-  const isHomeHero = location.pathname === '/' && !scrolled;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -84,31 +80,27 @@ export default function Navbar() {
   }
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors px-3 py-1.5 rounded-full ${
-      isHomeHero
-        ? isActive
-          ? 'text-white font-semibold bg-white/10'
-          : 'text-slate-300 hover:text-white hover:bg-white/10'
-        : isActive
-          ? 'text-[#008CFF] bg-[#EFF6FF] font-semibold'
-          : 'text-slate-700 hover:text-[#070D19] hover:bg-slate-100/80'
+    `text-xs xl:text-sm font-medium transition-colors px-3 py-1.5 rounded-full ${
+      isActive
+        ? 'text-[#FF5A1F] bg-white/[0.06] font-semibold'
+        : 'text-zinc-300 hover:text-white hover:bg-white/[0.05]'
     }`;
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
-          isHomeHero
-            ? 'bg-[#121624]/80 backdrop-blur-md border-b border-white/10'
-            : 'bg-white/95 backdrop-blur-lg border-b border-slate-200/80 shadow-sm'
+          scrolled
+            ? 'bg-[#060608]/92 backdrop-blur-xl border-b border-white/10 shadow-lg'
+            : 'bg-[#060608]/60 backdrop-blur-md border-b border-white/[0.06]'
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center justify-between h-16 sm:h-[76px] gap-3">
-            <BrandLogo onDark={isHomeHero} />
+          <div className="flex items-center justify-between h-16 sm:h-[72px] gap-3">
+            <BrandLogo />
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+            {/* Slim Central Navigation */}
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
               <NavLink to="/" end className={navLinkClass}>
                 Home
               </NavLink>
@@ -116,7 +108,6 @@ export default function Navbar() {
                 About
               </NavLink>
 
-              {/* Services Dropdown */}
               <div
                 className="relative"
                 onMouseEnter={() => setServicesOpen(true)}
@@ -124,31 +115,34 @@ export default function Navbar() {
               >
                 <button
                   type="button"
+                  aria-expanded={servicesOpen}
                   onClick={() => setServicesOpen((v) => !v)}
-                  className={`text-sm font-medium px-3 py-1.5 rounded-full transition-colors inline-flex items-center gap-1 ${
-                    isHomeHero
-                      ? 'text-slate-300 hover:text-white hover:bg-white/10'
-                      : 'text-slate-700 hover:text-[#070D19] hover:bg-slate-100/80'
-                  }`}
+                  className="text-xs xl:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] px-3 py-1.5 rounded-full transition-colors inline-flex items-center gap-1"
                 >
                   Services
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
                 {servicesOpen && (
                   <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                    <div className="bg-white rounded-2xl shadow-aeline-lg border border-slate-200/80 p-2 space-y-0.5">
+                    <div className="bg-[#0D0D12] rounded-2xl shadow-2xl border border-white/15 p-2 space-y-0.5">
                       {SERVICE_LINKS.map((item) => (
                         <Link
                           key={item.to}
                           to={item.to}
-                          className="block px-3.5 py-2.5 rounded-xl hover:bg-[#EFF6FF] transition-colors group"
+                          className="block px-3.5 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors group"
                         >
-                          <div className="text-sm font-semibold text-[#070D19] group-hover:text-[#008CFF]">
+                          <div className="text-sm font-semibold text-white group-hover:text-[#FF5A1F]">
                             {item.label}
                           </div>
-                          <div className="text-xs text-slate-500">{item.desc}</div>
+                          <div className="text-xs text-zinc-400">{item.desc}</div>
                         </Link>
                       ))}
+                      <Link
+                        to="/courses"
+                        className="block px-3.5 py-2 rounded-xl text-xs font-semibold text-[#FF5A1F] hover:bg-white/[0.04]"
+                      >
+                        Browse All 13+ Courses →
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -158,7 +152,7 @@ export default function Navbar() {
                 Courses
               </NavLink>
               <NavLink to="/projects" className={navLinkClass}>
-                Projects
+                Work
               </NavLink>
               <NavLink to="/pricing" className={navLinkClass}>
                 Pricing
@@ -168,62 +162,47 @@ export default function Navbar() {
               </NavLink>
             </nav>
 
-            {/* Desktop Actions */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+            {/* Right Controls */}
+            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search site"
-                className={`p-2.5 rounded-full transition-colors ${
-                  isHomeHero
-                    ? 'text-slate-300 hover:text-white hover:bg-white/10'
-                    : 'text-slate-600 hover:text-[#008CFF] hover:bg-[#EFF6FF]'
-                }`}
+                className="p-2.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/[0.08] transition-colors"
               >
                 <Search className="w-4 h-4" />
               </button>
               <Link
-                to="/courses"
-                className={`hidden xl:inline-flex text-xs font-semibold py-2.5 px-4 rounded-full border transition-all ${
-                  isHomeHero
-                    ? 'border-white/25 text-white hover:bg-white/10'
-                    : 'border-slate-200 text-[#070D19] hover:border-[#008CFF]/40 hover:bg-[#F7F9FC]'
-                }`}
+                to="/register"
+                className="hidden xl:inline-flex text-xs font-semibold text-zinc-200 hover:text-white border border-white/20 hover:border-[#FF5A1F]/70 py-2 px-4 rounded-full transition-colors"
               >
-                Explore Courses
+                Register
               </Link>
               <Link
                 to="/quote"
-                className={`inline-flex items-center gap-1.5 text-xs font-semibold py-2.5 px-4 xl:px-5 rounded-full transition-all whitespace-nowrap ${
-                  isHomeHero
-                    ? 'bg-white text-[#070D19] hover:bg-[#38BDF8] hover:text-white shadow-sm'
-                    : 'bg-[#072756] hover:bg-[#008CFF] text-white shadow-sm'
-                }`}
+                className="btn-studio-orange text-xs py-2 px-4 xl:px-5 whitespace-nowrap"
               >
-                Get a Free Quote
+                Get a Quote
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {/* Mobile Controls */}
-            <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search"
-                className={`p-2 rounded-full ${
-                  isHomeHero ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
-                }`}
+                className="p-2 rounded-full text-zinc-200 hover:bg-white/10"
               >
                 <Search className="w-5 h-5" />
               </button>
               <button
                 type="button"
+                aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label="Toggle Menu"
-                className={`p-2 rounded-full border ${
-                  isHomeHero ? 'border-white/25 text-white' : 'border-slate-200 text-[#070D19]'
-                }`}
+                className="p-2 rounded-full border border-white/20 text-white"
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -233,13 +212,13 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-t border-slate-200 shadow-aeline-lg max-h-[calc(100dvh-64px)] overflow-y-auto pb-6">
+          <div className="lg:hidden bg-[#0A0A0F] border-t border-white/10 max-h-[calc(100dvh-64px)] overflow-y-auto pb-6">
             <div className="px-4 py-5 space-y-1">
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
-                { label: 'Courses', to: '/courses' },
-                { label: 'Projects / Portfolio', to: '/projects' },
+                { label: 'Courses (13+)', to: '/courses' },
+                { label: 'Work / Portfolio', to: '/projects' },
                 { label: 'Pricing', to: '/pricing' },
                 { label: 'FAQ', to: '/faq' },
                 { label: 'Student Registration', to: '/register' },
@@ -248,30 +227,30 @@ export default function Navbar() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="block px-3.5 py-2.5 text-sm font-semibold text-[#070D19] hover:bg-[#EFF6FF] hover:text-[#008CFF] rounded-xl"
+                  className="block px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-white/[0.06] hover:text-[#FF5A1F] rounded-xl"
                 >
                   {item.label}
                 </Link>
               ))}
 
-              <div className="pt-3 pb-1 px-3.5 text-[11px] font-bold uppercase tracking-wider text-[#008CFF]">
+              <div className="pt-3 pb-1 px-3.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5A1F]">
                 Services
               </div>
               {SERVICE_LINKS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="block pl-6 pr-3.5 py-2 text-sm text-slate-600 hover:bg-[#EFF6FF] hover:text-[#008CFF] rounded-xl"
+                  className="block pl-6 pr-3.5 py-2 text-sm text-zinc-400 hover:bg-white/[0.05] hover:text-white rounded-xl"
                 >
                   {item.label}
                 </Link>
               ))}
 
               <div className="pt-4 flex flex-col gap-2.5">
-                <Link to="/courses" className="btn-aeline-outline text-sm w-full">
+                <Link to="/courses" className="btn-studio-outline text-sm w-full">
                   Explore Courses
                 </Link>
-                <Link to="/quote" className="btn-aeline-primary text-sm w-full">
+                <Link to="/quote" className="btn-studio-orange text-sm w-full">
                   Get a Free Quote <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -282,21 +261,22 @@ export default function Navbar() {
 
       {/* Search Modal */}
       {searchOpen && (
-        <div className="fixed inset-0 z-50 bg-[#070D19]/75 backdrop-blur-sm flex items-start justify-center pt-12 sm:pt-24 px-4">
-          <div className="w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[88dvh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-              <span className="font-heading font-bold text-[#070D19]">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-center pt-12 sm:pt-24 px-4">
+          <div className="w-full max-w-2xl bg-[#0D0D12] rounded-2xl sm:rounded-3xl shadow-2xl border border-white/15 overflow-hidden max-h-[88dvh] flex flex-col">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+              <span className="font-heading font-bold text-white">
                 Search Courses, Events &amp; Projects
               </span>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700"
+                aria-label="Close Search"
+                className="p-2 rounded-full bg-white/10 hover:bg-[#FF5A1F] text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-6">
+            <div className="p-6 overflow-y-auto">
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -304,7 +284,7 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search Python, MERN, Flutter, GenAI, Power BI..."
-                  className="aeline-input flex-1"
+                  className="studio-input flex-1"
                 />
                 <button
                   type="button"
@@ -312,19 +292,20 @@ export default function Navbar() {
                     setSearchOpen(false);
                     navigate(`/courses?search=${encodeURIComponent(searchQuery)}`);
                   }}
-                  className="btn-aeline-accent px-5"
+                  aria-label="Submit search"
+                  className="btn-studio-orange px-5"
                 >
                   <Search className="w-4 h-4" />
                 </button>
               </div>
 
-              {searching && <p className="text-sm text-slate-500 mt-4">Searching...</p>}
+              {searching && <p className="text-sm text-zinc-400 mt-4">Searching...</p>}
 
               {!searching && searchQuery.trim() && (
-                <div className="mt-5 space-y-4 max-h-80 overflow-y-auto">
+                <div className="mt-5 space-y-4">
                   {searchResults.courses.length > 0 && (
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#008CFF] mb-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F] mb-2">
                         Courses
                       </h4>
                       <div className="space-y-1">
@@ -332,13 +313,13 @@ export default function Navbar() {
                           <Link
                             key={c.id}
                             to={`/courses?search=${encodeURIComponent(c.title)}`}
-                            className="flex items-center justify-between p-3 rounded-xl hover:bg-[#F7F9FC]"
+                            className="flex items-center justify-between p-3 rounded-xl hover:bg-white/[0.06]"
                           >
-                            <span className="flex items-center gap-2 font-semibold text-sm text-[#070D19]">
-                              <BookOpen className="w-4 h-4 text-[#008CFF]" />
+                            <span className="flex items-center gap-2 font-semibold text-sm text-white">
+                              <BookOpen className="w-4 h-4 text-[#FF5A1F]" />
                               {c.title}
                             </span>
-                            <span className="text-xs text-slate-500">{c.duration}</span>
+                            <span className="text-xs text-zinc-400">{c.duration}</span>
                           </Link>
                         ))}
                       </div>
@@ -347,7 +328,7 @@ export default function Navbar() {
 
                   {searchResults.events.length > 0 && (
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#008CFF] mb-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F] mb-2">
                         Webinars &amp; Workshops
                       </h4>
                       <div className="space-y-1">
@@ -355,13 +336,13 @@ export default function Navbar() {
                           <Link
                             key={e.id}
                             to={e.type === 'webinar' ? '/webinars' : '/workshops'}
-                            className="flex items-center justify-between p-3 rounded-xl hover:bg-[#F7F9FC]"
+                            className="flex items-center justify-between p-3 rounded-xl hover:bg-white/[0.06]"
                           >
-                            <span className="flex items-center gap-2 font-semibold text-sm text-[#070D19]">
-                              <Calendar className="w-4 h-4 text-[#008CFF]" />
+                            <span className="flex items-center gap-2 font-semibold text-sm text-white">
+                              <Calendar className="w-4 h-4 text-[#FF5A1F]" />
                               {e.title}
                             </span>
-                            <span className="text-xs text-slate-500 uppercase">{e.type}</span>
+                            <span className="text-xs text-zinc-400 uppercase">{e.type}</span>
                           </Link>
                         ))}
                       </div>
@@ -370,7 +351,7 @@ export default function Navbar() {
 
                   {searchResults.projects.length > 0 && (
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#008CFF] mb-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F] mb-2">
                         Projects
                       </h4>
                       <div className="space-y-1">
@@ -378,13 +359,13 @@ export default function Navbar() {
                           <Link
                             key={p.id}
                             to="/projects"
-                            className="flex items-center justify-between p-3 rounded-xl hover:bg-[#F7F9FC]"
+                            className="flex items-center justify-between p-3 rounded-xl hover:bg-white/[0.06]"
                           >
-                            <span className="flex items-center gap-2 font-semibold text-sm text-[#070D19]">
-                              <FolderKanban className="w-4 h-4 text-[#008CFF]" />
+                            <span className="flex items-center gap-2 font-semibold text-sm text-white">
+                              <FolderKanban className="w-4 h-4 text-[#FF5A1F]" />
                               {p.title}
                             </span>
-                            <span className="text-xs text-slate-500">{p.category}</span>
+                            <span className="text-xs text-zinc-400">{p.category}</span>
                           </Link>
                         ))}
                       </div>
@@ -394,7 +375,7 @@ export default function Navbar() {
                   {searchResults.courses.length === 0 &&
                     searchResults.events.length === 0 &&
                     searchResults.projects.length === 0 && (
-                      <p className="text-sm text-slate-500">
+                      <p className="text-sm text-zinc-400">
                         No matches found for &quot;{searchQuery}&quot;.
                       </p>
                     )}

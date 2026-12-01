@@ -12,8 +12,8 @@ const PRICING_TABS = {
       {
         name: 'Skill Starter',
         sub: 'For Core Languages & Foundations',
-        price: '₹3,499',
-        period: '/ course',
+        price: 'Flexible',
+        period: 'batch plan',
         featured: false,
         features: [
           { text: 'Python / Java / C & C++ / SQL', ok: true },
@@ -28,8 +28,8 @@ const PRICING_TABS = {
       {
         name: 'Career Pro Track',
         sub: 'For Full Stack, MERN, Flutter & AI/ML',
-        price: '₹8,999',
-        period: '/ track',
+        price: 'Cohort',
+        period: 'mentor-led',
         featured: true,
         features: [
           { text: '12–16 Weeks Intensive Live Cohort', ok: true },
@@ -174,23 +174,24 @@ export default function PricingPage() {
       'Transparent, student-friendly and startup-ready pricing for Coding2Projects Online Training, Final Year Project Mentoring, and Website & Mobile App Development.',
   });
 
-  const [activeTab, setActiveTab] = useState('training');
+  const [activeTab, setActiveTab] = useState('projects');
   const current = PRICING_TABS[activeTab];
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Pricing Plans"
         breadcrumb="Pricing"
-        subtitle="Affordable, transparent pricing designed for students, institutions, startups, and small businesses."
+        subtitle="Affordable, transparent packages designed for students, institutions, startups, and small businesses."
       />
 
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#060608]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <SectionTitle
             centered
             eyebrow="Flexible Tiers"
-            title="Choose a Plan That Fits Your Goals"
+            title="Choose a Plan That"
+            heavyTitle="Fits Your Goals"
           />
 
           <div className="flex flex-wrap justify-center gap-2.5 mb-12">
@@ -201,8 +202,8 @@ export default function PricingPage() {
                 onClick={() => setActiveTab(key)}
                 className={`px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-colors ${
                   activeTab === key
-                    ? 'bg-[#072756] text-white shadow-sm'
-                    : 'bg-[#F7F9FC] text-slate-700 hover:bg-[#EFF6FF] hover:text-[#008CFF]'
+                    ? 'bg-[#FF5A1F] text-white'
+                    : 'bg-white/[0.05] text-zinc-300 hover:bg-white/[0.1] hover:text-white'
                 }`}
               >
                 {val.label}
@@ -216,59 +217,37 @@ export default function PricingPage() {
                 key={plan.name}
                 className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all ${
                   plan.featured
-                    ? 'aeline-dark-surface text-white border border-slate-800 shadow-aeline-lg md:col-span-2 lg:col-span-1 lg:-my-2'
-                    : 'bg-[#F7F9FC] border border-slate-200/90 text-[#070D19]'
+                    ? 'bg-[#111118] text-white border border-[#FF5A1F]/60 shadow-[0_24px_60px_-15px_rgba(255,90,31,0.22)] md:col-span-2 lg:col-span-1 lg:-my-2'
+                    : 'bg-[#0D0D12] border border-white/10 text-white'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <h4
-                      className={`font-heading font-bold text-xl ${
-                        plan.featured ? 'text-white' : 'text-[#070D19]'
-                      }`}
-                    >
-                      {plan.name}
-                    </h4>
+                    <h4 className="font-heading font-bold text-xl text-white">{plan.name}</h4>
                     {plan.featured && (
-                      <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#008CFF] text-white">
+                      <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#FF5A1F] text-white">
                         Most Popular
                       </span>
                     )}
                   </div>
-                  <p className={`text-xs mb-6 ${plan.featured ? 'text-slate-300' : 'text-slate-500'}`}>
-                    {plan.sub}
-                  </p>
+                  <p className="text-xs mb-6 text-zinc-400">{plan.sub}</p>
 
-                  <div className="mb-7 pb-6 border-b border-current/10 flex items-baseline gap-1.5">
-                    <span
-                      className={`font-heading font-extrabold text-4xl ${
-                        plan.featured ? 'text-white' : 'text-[#070D19]'
-                      }`}
-                    >
+                  <div className="mb-7 pb-6 border-b border-white/10 flex items-baseline gap-1.5">
+                    <span className="font-heading font-extrabold text-4xl text-white">
                       {plan.price}
                     </span>
-                    <span className={`text-sm ${plan.featured ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {plan.period}
-                    </span>
+                    <span className="text-sm text-zinc-400">{plan.period}</span>
                   </div>
 
                   <ul className="space-y-3.5 mb-8">
                     {plan.features.map((feat) => (
                       <li key={feat.text} className="flex items-center gap-3 text-sm">
                         {feat.ok ? (
-                          <Check className="w-4 h-4 text-[#008CFF] shrink-0" strokeWidth={2.5} />
+                          <Check className="w-4 h-4 text-[#FF5A1F] shrink-0" strokeWidth={2.5} />
                         ) : (
-                          <X className="w-4 h-4 text-slate-400 shrink-0" />
+                          <X className="w-4 h-4 text-zinc-600 shrink-0" />
                         )}
-                        <span
-                          className={
-                            feat.ok
-                              ? plan.featured
-                                ? 'text-slate-100'
-                                : 'text-[#070D19]'
-                              : 'text-slate-400 line-through'
-                          }
-                        >
+                        <span className={feat.ok ? 'text-zinc-200' : 'text-zinc-500 line-through'}>
                           {feat.text}
                         </span>
                       </li>
@@ -278,7 +257,7 @@ export default function PricingPage() {
 
                 <Link
                   to={plan.to}
-                  className={plan.featured ? 'btn-aeline-accent w-full text-sm' : 'btn-aeline-primary w-full text-sm'}
+                  className={plan.featured ? 'btn-studio-orange w-full text-sm' : 'btn-studio-outline w-full text-sm'}
                 >
                   {plan.cta} <ArrowUpRight className="w-4 h-4" />
                 </Link>

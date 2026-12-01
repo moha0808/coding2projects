@@ -10,17 +10,18 @@ export default function LegalPage({ type = 'privacy' }) {
   });
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title={isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}
         breadcrumb={isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}
       />
 
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-10 max-w-4xl space-y-6 text-sm leading-relaxed text-slate-600">
+      <section className="py-20 bg-[#060608]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10 max-w-4xl space-y-6 text-sm leading-relaxed text-zinc-400">
           <SectionTitle
             eyebrow="Legal & Compliance"
-            title={isPrivacy ? 'How We Protect Your Information' : 'Service & Academic Guidelines'}
+            title={isPrivacy ? 'How We Protect' : 'Service & Academic'}
+            heavyTitle={isPrivacy ? 'Your Information' : 'Guidelines'}
           />
 
           {isPrivacy ? (
@@ -32,7 +33,7 @@ export default function LegalPage({ type = 'privacy' }) {
                 project details) is used solely to communicate with you and deliver requested
                 educational or software services.
               </p>
-              <h4 className="font-heading font-bold text-lg text-[#070D19]">
+              <h4 className="font-heading font-bold text-lg text-white">
                 Data Storage &amp; Security
               </h4>
               <p>
@@ -48,7 +49,7 @@ export default function LegalPage({ type = 'privacy' }) {
                 mentoring, or freelance software services, you agree to the guidelines outlined
                 below.
               </p>
-              <h4 className="font-heading font-bold text-lg text-[#070D19]">
+              <h4 className="font-heading font-bold text-lg text-white">
                 Guided Academic Project Policy
               </h4>
               <p>
@@ -57,7 +58,7 @@ export default function LegalPage({ type = 'privacy' }) {
                 architecture reviews, customize modules, understand the codebase, and present their
                 own work in accordance with their institution&apos;s academic policies.
               </p>
-              <h4 className="font-heading font-bold text-lg text-[#070D19]">
+              <h4 className="font-heading font-bold text-lg text-white">
                 Software Development &amp; Milestones
               </h4>
               <p>

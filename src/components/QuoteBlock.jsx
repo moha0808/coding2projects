@@ -66,42 +66,42 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
   };
 
   return (
-    <section className="py-20 bg-[#F7F9FC] border-y border-slate-200/70">
-      <div className="container mx-auto px-4 lg:px-10">
+    <section className="py-20 bg-[#0A0A0F] border-y border-white/10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Copy */}
           <div className="lg:col-span-5">
             <SectionTitle
               eyebrow="Get In Touch"
-              title="Request a Custom Roadmap & Quote"
+              title="Request a Custom"
+              heavyTitle="Roadmap & Quote"
               subtitle="Share your goals for websites, mobile apps, college workshops, or final-year project mentoring—and receive a clear proposal within 24 hours."
               className="mb-6"
             />
 
             <div className="space-y-3 mb-7">
-              <div className="flex items-center gap-3 text-sm font-semibold text-[#070D19]">
-                <span className="w-8 h-8 rounded-full bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center">
+              <div className="flex items-center gap-3 text-sm font-medium text-zinc-200">
+                <span className="w-8 h-8 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center">
                   <Reply className="w-4 h-4" />
                 </span>
                 Reply within 24 hours with scope &amp; timeline
               </div>
-              <div className="flex items-center gap-3 text-sm font-semibold text-[#070D19]">
-                <span className="w-8 h-8 rounded-full bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center">
+              <div className="flex items-center gap-3 text-sm font-medium text-zinc-200">
+                <span className="w-8 h-8 rounded-full bg-[#8B5CF6]/15 text-[#8B5CF6] flex items-center justify-center">
                   <Clock className="w-4 h-4" />
                 </span>
                 Transparent student &amp; startup-friendly pricing
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-3.5 bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm">
-              <div className="w-10 h-10 rounded-full bg-[#072756] text-white flex items-center justify-center">
+            <div className="inline-flex items-center gap-3.5 bg-[#0D0D12] border border-white/10 rounded-2xl px-5 py-3.5">
+              <div className="w-10 h-10 rounded-full bg-[#FF5A1F] text-white flex items-center justify-center">
                 <PhoneCall className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-xs text-slate-500 block">Direct Support Line</span>
+                <span className="text-xs text-zinc-400 block">Direct Support Line</span>
                 <a
                   href={`tel:${settings.contact_phone}`}
-                  className="font-heading font-bold text-base text-[#070D19] hover:text-[#008CFF]"
+                  className="font-heading font-bold text-base text-white hover:text-[#FF5A1F]"
                 >
                   {settings.contact_phone}
                 </a>
@@ -109,16 +109,15 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
             </div>
           </div>
 
-          {/* Right Aeline Card Form */}
-          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-9 shadow-aeline-lg">
+          <div className="lg:col-span-7 bg-[#0D0D12] border border-white/10 rounded-3xl p-7 sm:p-9">
             {receipt ? (
               <div className="py-6 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h4 className="font-heading font-bold text-2xl text-[#070D19]">Quote Request Saved</h4>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">{receipt.message}</p>
-                <div className="inline-block bg-[#EFF6FF] text-[#072756] py-2 px-4 rounded-full text-sm font-mono font-bold">
+                <h4 className="font-heading font-bold text-2xl text-white">Quote Request Saved</h4>
+                <p className="text-sm text-zinc-400 max-w-md mx-auto">{receipt.message}</p>
+                <div className="inline-block bg-white/[0.06] border border-white/15 text-[#FF5A1F] py-2 px-4 rounded-full text-sm font-mono font-bold">
                   Ref: {receipt.referenceId}
                 </div>
                 <div className="flex flex-wrap gap-3 justify-center pt-2">
@@ -133,7 +132,7 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="btn-aeline-outline text-sm py-2.5 px-5"
+                    className="btn-studio-outline text-sm py-2.5 px-5"
                   >
                     Send Another
                   </button>
@@ -142,7 +141,7 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 {error && (
-                  <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold p-3 rounded-xl flex items-center gap-2">
+                  <div className="bg-rose-500/15 border border-rose-500/30 text-rose-200 text-xs font-semibold p-3 rounded-xl flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -155,7 +154,7 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Your Full Name *"
-                    className="aeline-input"
+                    className="studio-input"
                   />
                   <input
                     type="email"
@@ -163,7 +162,7 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="Email Address *"
-                    className="aeline-input"
+                    className="studio-input"
                   />
                 </div>
 
@@ -174,14 +173,14 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="Phone / WhatsApp *"
-                    className="aeline-input"
+                    className="studio-input"
                   />
                   <input
                     type="text"
                     value={form.college_or_company}
                     onChange={(e) => setForm({ ...form, college_or_company: e.target.value })}
                     placeholder="Company / College"
-                    className="aeline-input"
+                    className="studio-input"
                   />
                 </div>
 
@@ -189,7 +188,7 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                   <select
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
-                    className="aeline-input"
+                    className="studio-input"
                   >
                     {SERVICE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -201,7 +200,7 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                   <select
                     value={form.budget}
                     onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                    className="aeline-input"
+                    className="studio-input"
                   >
                     <option value="Student / Affordable (< ₹5,000)">Student / Affordable (&lt; ₹5,000)</option>
                     <option value="₹5,000 – ₹15,000">₹5,000 – ₹15,000</option>
@@ -216,13 +215,13 @@ export default function QuoteBlock({ defaultService = 'Website Development' }) {
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Describe your project goals, features, or training needs *"
-                  className="w-full p-4 bg-[#F7F9FC] border border-slate-200 text-[#070D19] text-sm rounded-xl focus:outline-none focus:bg-white focus:border-[#008CFF] focus:ring-4 focus:ring-[#008CFF]/10"
+                  className="w-full p-4 bg-[#121219] border border-white/15 text-white placeholder:text-zinc-500 text-base sm:text-sm rounded-xl focus:outline-none focus:bg-[#171721] focus:border-[#FF5A1F]"
                 />
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-aeline-primary w-full py-3.5 disabled:opacity-70"
+                  className="btn-studio-orange w-full py-3.5 disabled:opacity-70"
                 >
                   {submitting ? 'Submitting Request...' : 'Request A Free Quote'}
                   <ArrowUpRight className="w-4 h-4" />

@@ -43,45 +43,46 @@ export default function OnlineTrainingPage() {
   }, []);
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Online Technical Training"
         breadcrumb="Online Training"
         subtitle="Industry-oriented live cohorts designed to take you from core fundamentals to deployable real-world projects."
       />
 
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#060608] border-b border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <SectionTitle
             centered
             eyebrow="How We Train"
-            title="Everything You Need to Master Modern Technology"
+            title="Everything You Need to"
+            heavyTitle="Master Modern Tech"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {TRAINING_FEATURES.map((f) => {
               const Icon = f.icon;
               return (
-                <div key={f.title} className="aeline-card p-6">
-                  <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center mb-4">
+                <div key={f.title} className="studio-card p-6">
+                  <div className="w-11 h-11 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="font-heading font-bold text-lg text-[#070D19] mb-2">{f.title}</h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">{f.desc}</p>
+                  <h4 className="font-heading font-bold text-lg text-white mb-2">{f.title}</h4>
+                  <p className="text-sm text-zinc-400 leading-relaxed">{f.desc}</p>
                 </div>
               );
             })}
 
-            <div className="aeline-dark-surface rounded-2xl p-6 text-white flex flex-col justify-between border border-slate-800">
+            <div className="bg-[#0D0D12] border border-[#FF5A1F]/35 rounded-2xl p-6 text-white flex flex-col justify-between">
               <div>
                 <h4 className="font-heading font-bold text-xl text-white mb-2">
                   Ready to Start Learning?
                 </h4>
-                <p className="text-sm text-slate-300 leading-relaxed mb-4">
-                  Register for upcoming weekday or weekend batches with flexible student plans.
+                <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+                  Register for upcoming weekday or weekend batches with flexible student schedules.
                 </p>
               </div>
-              <Link to="/register" className="btn-aeline-accent text-xs w-full py-3">
+              <Link to="/register" className="btn-studio-orange text-xs w-full py-3">
                 Student Registration <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -89,22 +90,23 @@ export default function OnlineTrainingPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#F7F9FC] border-t border-slate-200/70">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#0A0A0F]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <SectionTitle
               eyebrow="Course Tracks"
-              title="13 Career-Focused Technology Programs"
+              title="13 Career-Focused"
+              heavyTitle="Technology Programs"
               className="mb-0"
             />
-            <Link to="/courses" className="btn-aeline-outline text-sm shrink-0">
+            <Link to="/courses" className="btn-studio-outline text-sm shrink-0">
               Search &amp; Filter Catalog <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {courses.map((c) => (
-              <div key={c.id} className="aeline-card overflow-hidden flex flex-col group">
+              <div key={c.id} className="studio-card overflow-hidden flex flex-col group">
                 <CardVisualBanner
                   theme={c.image_theme}
                   badge={c.category}
@@ -112,20 +114,20 @@ export default function OnlineTrainingPage() {
                   title={c.title}
                 />
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                    <span className="inline-flex items-center gap-1 text-[#008CFF]">
+                  <div className="flex items-center justify-between text-xs font-semibold text-zinc-400 mb-2">
+                    <span className="inline-flex items-center gap-1 text-[#FF5A1F]">
                       <Clock className="w-3.5 h-3.5" /> {c.duration}
                     </span>
-                    <span className="text-[#070D19]">{c.level}</span>
+                    <span className="text-zinc-300">{c.level}</span>
                   </div>
-                  <h4 className="font-heading font-bold text-xl text-[#070D19] mb-2">{c.title}</h4>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+                  <h4 className="font-heading font-bold text-xl text-white mb-2">{c.title}</h4>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-5 flex-1">
                     {c.description}
                   </p>
                   <button
                     type="button"
                     onClick={() => setModal({ open: true, item: c })}
-                    className="btn-aeline-primary text-xs w-full py-3"
+                    className="btn-studio-orange text-xs w-full py-3"
                   >
                     Enroll in {c.title}
                   </button>

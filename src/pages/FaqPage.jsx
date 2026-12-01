@@ -60,25 +60,25 @@ export default function FaqPage() {
   );
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Frequently Asked Questions"
         breadcrumb="FAQ"
         subtitle="Clear answers on training cohorts, workshops, guided final-year mentoring, and software development."
       />
 
-      <section className="py-20 bg-[#F7F9FC]">
-        <div className="container mx-auto px-4 lg:px-10 max-w-4xl">
-          <SectionTitle centered eyebrow="Have Questions?" title="Everything You Should Know" />
+      <section className="py-20 bg-[#0A0A0F]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10 max-w-4xl">
+          <SectionTitle centered eyebrow="Have Questions?" title="Everything You" heavyTitle="Should Know" />
 
           <div className="relative mb-8">
-            <Search className="w-4 h-4 text-[#008CFF] absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#FF5A1F] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search questions (e.g., certificate, viva, Flutter, workshop)..."
-              className="aeline-input bg-white pl-11 rounded-full shadow-sm"
+              className="studio-input pl-11 rounded-full"
             />
           </div>
 
@@ -88,29 +88,30 @@ export default function FaqPage() {
               return (
                 <div
                   key={item.q}
-                  className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden"
+                  className="bg-[#0D0D12] border border-white/10 rounded-2xl overflow-hidden"
                 >
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
                   >
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#008CFF] block mb-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FF5A1F] block mb-1">
                         {item.category}
                       </span>
-                      <span className="font-heading font-bold text-base sm:text-lg text-[#070D19]">
+                      <span className="font-heading font-bold text-base sm:text-lg text-white">
                         {item.q}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#008CFF] shrink-0 transition-transform ${
+                      className={`w-5 h-5 text-[#FF5A1F] shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">
+                    <div className="px-6 pb-5 text-sm text-zinc-400 leading-relaxed border-t border-white/10 pt-3.5">
                       {item.a}
                     </div>
                   )}
@@ -119,14 +120,14 @@ export default function FaqPage() {
             })}
           </div>
 
-          <div className="mt-12 aeline-dark-surface text-white p-8 rounded-3xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-12 bg-[#0D0D12] border border-[#FF5A1F]/35 text-white p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <h4 className="font-heading font-bold text-xl text-white">Still need clarity?</h4>
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-zinc-400">
                 Our team is happy to answer your questions over call, email, or WhatsApp.
               </p>
             </div>
-            <Link to="/contact" className="btn-aeline-accent text-sm shrink-0">
+            <Link to="/contact" className="btn-studio-orange text-sm shrink-0">
               Contact Us <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>

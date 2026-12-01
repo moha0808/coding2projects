@@ -28,15 +28,15 @@ function NotFoundPage() {
   return (
     <div>
       <PageHeader title="Page Not Found" breadcrumb="404" />
-      <section className="py-20 text-center bg-white">
+      <section className="py-24 text-center bg-[#060608]">
         <div className="container mx-auto px-4">
-          <h2 className="font-heading font-bold text-3xl text-[#070D19] mb-3">
+          <h2 className="font-heading font-bold text-3xl text-white mb-3">
             404 — Page Not Found
           </h2>
-          <p className="text-slate-600 mb-6">
+          <p className="text-zinc-400 mb-6">
             The page you are looking for does not exist or has been moved.
           </p>
-          <Link to="/" className="btn-aeline-primary text-sm">
+          <Link to="/" className="btn-studio-orange text-sm">
             Go Back To Home
           </Link>
         </div>

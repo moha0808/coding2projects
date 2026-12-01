@@ -41,20 +41,21 @@ export default function WebinarsPage() {
   }, []);
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Technical Webinars"
         breadcrumb="Webinars"
         subtitle="Expert-led live sessions on emerging tech, industry architecture, and career acceleration."
       />
 
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#060608] border-b border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <SectionTitle
                 eyebrow="Webinar Tracks"
-                title="High-Impact Topics for Students & Professionals"
+                title="High-Impact Topics for"
+                heavyTitle="Students & Professionals"
                 subtitle="Practical demos, architecture breakdowns, and hiring expectations across 9 core technology and career tracks."
                 className="mb-6"
               />
@@ -62,7 +63,7 @@ export default function WebinarsPage() {
                 {WEBINAR_TOPICS.map((topic) => (
                   <span
                     key={topic}
-                    className="px-3.5 py-1.5 bg-[#EFF6FF] text-[#072756] font-semibold text-xs rounded-full border border-[#008CFF]/20"
+                    className="px-3.5 py-1.5 bg-white/[0.05] text-zinc-200 font-semibold text-xs rounded-full border border-white/15"
                   >
                     {topic}
                   </span>
@@ -74,14 +75,14 @@ export default function WebinarsPage() {
               {WEBINAR_FEATURES.map((feat) => {
                 const Icon = feat.icon;
                 return (
-                  <div key={feat.title} className="aeline-card p-6">
-                    <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center mb-3">
+                  <div key={feat.title} className="studio-card p-6">
+                    <div className="w-10 h-10 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center mb-3">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h4 className="font-heading font-bold text-base text-[#070D19] mb-1">
+                    <h4 className="font-heading font-bold text-base text-white mb-1">
                       {feat.title}
                     </h4>
-                    <p className="text-sm text-slate-600">{feat.desc}</p>
+                    <p className="text-sm text-zinc-400">{feat.desc}</p>
                   </div>
                 );
               })}
@@ -90,45 +91,46 @@ export default function WebinarsPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-[#F7F9FC] border-t border-slate-200/70">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-20 bg-[#0A0A0F]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <SectionTitle
             centered
             eyebrow="Upcoming Schedule"
-            title="Reserve Your Seat for Upcoming Webinars"
+            title="Reserve Your Seat for"
+            heavyTitle="Upcoming Webinars"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {webinars.map((w) => (
-              <div key={w.id} className="aeline-card p-6 flex flex-col justify-between">
+              <div key={w.id} className="studio-card p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[11px] font-semibold uppercase px-3 py-1 bg-[#072756] text-white rounded-full">
+                    <span className="text-[11px] font-semibold uppercase px-3 py-1 bg-white/[0.08] text-white rounded-full">
                       {w.category}
                     </span>
-                    <span className="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full">
+                    <span className="text-xs font-semibold px-3 py-1 bg-[#FF5A1F]/15 text-[#FF5A1F] border border-[#FF5A1F]/30 rounded-full">
                       {w.price}
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-bold text-xl text-[#070D19] mb-2">{w.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">{w.description}</p>
+                  <h3 className="font-heading font-bold text-xl text-white mb-2">{w.title}</h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-5">{w.description}</p>
                 </div>
 
                 <div>
-                  <div className="bg-[#F7F9FC] border border-slate-100 p-4 rounded-xl space-y-2 text-xs font-medium text-[#070D19] mb-5">
+                  <div className="bg-white/[0.03] border border-white/10 p-4 rounded-xl space-y-2 text-xs font-medium text-zinc-200 mb-5">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#008CFF]" />
+                      <Calendar className="w-4 h-4 text-[#FF5A1F]" />
                       <span>{w.date_time}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <UserCheck className="w-4 h-4 text-[#008CFF]" />
+                      <UserCheck className="w-4 h-4 text-[#FF5A1F]" />
                       <span>
                         {w.speaker_name} — {w.speaker_role}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#008CFF]" />
+                      <MapPin className="w-4 h-4 text-[#FF5A1F]" />
                       <span>
                         {w.mode} • {w.duration_label} • Status: {w.status}
                       </span>
@@ -138,7 +140,7 @@ export default function WebinarsPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedEvent(w)}
-                    className="btn-aeline-accent w-full text-xs py-3"
+                    className="btn-studio-orange w-full text-xs py-3"
                   >
                     Register for Webinar <ArrowRight className="w-3.5 h-3.5" />
                   </button>

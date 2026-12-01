@@ -4,22 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
+        studio: {
+          bg: '#060608',
+          surface: '#0D0D12',
+          elevated: '#14141C',
+          orange: '#FF5A1F',
+          'orange-hot': '#FF7847',
+          purple: '#8B5CF6',
           blue: '#008CFF',
-          'blue-dark': '#006FD6',
-          navy: '#072756',
-          ink: '#070D19',
-          surface: '#F7F9FC',
-          tint: '#EFF6FF',
         },
       },
       fontFamily: {
         heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
         sans: ['Inter', 'sans-serif'],
-      },
-      boxShadow: {
-        aeline: '0 10px 35px -10px rgba(7, 39, 86, 0.08)',
-        'aeline-lg': '0 24px 60px -15px rgba(7, 39, 86, 0.14)',
       },
     },
   },

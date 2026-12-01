@@ -33,29 +33,29 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen aeline-dark-surface aeline-grid-dark flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-        <div className="bg-[#F7F9FC] border-b border-slate-200 p-6 text-center">
+    <div className="min-h-screen studio-hero-canvas flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#0D0D12] rounded-3xl shadow-2xl border border-white/15 overflow-hidden">
+        <div className="bg-[#09090D] border-b border-white/10 p-6 text-center">
           <div className="flex justify-center mb-2">
             <BrandLogo size="lg" />
           </div>
-          <p className="text-[#008CFF] text-xs font-bold uppercase tracking-widest mt-2">
+          <p className="text-[#FF5A1F] text-xs font-bold uppercase tracking-widest mt-2">
             Admin Management Console
           </p>
         </div>
 
         <div className="p-7 sm:p-8">
-          <div className="flex items-center gap-2 text-[#070D19] font-heading font-bold text-lg mb-1">
-            <ShieldCheck className="w-5 h-5 text-[#008CFF]" />
+          <div className="flex items-center gap-2 text-white font-heading font-bold text-lg mb-1">
+            <ShieldCheck className="w-5 h-5 text-[#FF5A1F]" />
             Sign In to Dashboard
           </div>
-          <p className="text-xs text-slate-500 mb-6">
+          <p className="text-xs text-zinc-400 mb-6">
             Manage courses, webinars, workshops, projects, testimonials, verified statistics &amp;
             enquiries.
           </p>
 
           {error && (
-            <div className="mb-4 flex items-center gap-2 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold p-3 rounded-xl">
+            <div className="mb-4 flex items-center gap-2 bg-rose-500/15 border border-rose-500/30 text-rose-200 text-xs font-semibold p-3 rounded-xl">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -63,34 +63,34 @@ export default function AdminLoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#070D19] mb-1">
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">
                 Admin Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#008CFF] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[#FF5A1F] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="aeline-input pl-10 h-11"
+                  className="studio-input pl-10 h-11"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#070D19] mb-1">
+              <label className="block text-xs font-semibold text-zinc-300 mb-1">
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#008CFF] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#FF5A1F] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin password"
-                  className="aeline-input pl-10 h-11"
+                  className="studio-input pl-10 h-11"
                 />
               </div>
             </div>
@@ -98,14 +98,14 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-aeline-primary w-full py-3 disabled:opacity-70"
+              className="btn-studio-orange w-full py-3 disabled:opacity-70"
             >
               {loading ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <Link to="/" className="inline-flex items-center gap-1 hover:text-[#008CFF] font-semibold">
+          <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+            <Link to="/" className="inline-flex items-center gap-1 hover:text-[#FF5A1F] font-semibold">
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Website
             </Link>
             <span className="font-mono">Configured in .env</span>

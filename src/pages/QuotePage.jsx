@@ -12,19 +12,20 @@ export default function QuotePage() {
   });
 
   return (
-    <div>
+    <div className="bg-[#060608] text-zinc-300">
       <PageHeader
         title="Get a Free Project Quote"
         breadcrumb="Get a Quote"
         subtitle="Tell us what you want to build—receive a structured architecture proposal, timeline, and transparent quote within 24 hours."
       />
 
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 lg:px-10">
+      <section className="py-16 bg-[#060608]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-10">
           <SectionTitle
             centered
             eyebrow="What Can We Scope?"
-            title="Custom Proposals Across Four Core Tracks"
+            title="Custom Proposals Across"
+            heavyTitle="Four Core Tracks"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
@@ -35,14 +36,14 @@ export default function QuotePage() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="aeline-card p-6">
-                  <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#008CFF] flex items-center justify-center mb-3.5">
+                <div key={item.title} className="studio-card p-6">
+                  <div className="w-11 h-11 rounded-xl bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center mb-3.5">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="font-heading font-bold text-base text-[#070D19] mb-1">
+                  <h4 className="font-heading font-bold text-base text-white mb-1">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-slate-600">{item.desc}</p>
+                  <p className="text-xs text-zinc-400">{item.desc}</p>
                 </div>
               );
             })}
